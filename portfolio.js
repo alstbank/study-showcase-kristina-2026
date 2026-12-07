@@ -12,6 +12,7 @@ const demoLinks = new Map();
 const order = document.querySelector('#write');
 const messageLinks = [...order.querySelectorAll('[data-cta] a:not([href^="tel:"])')];
 const consent = document.querySelector('#order-consent');
+consent.addEventListener('change', () => consent.setCustomValidity(''));
 const goal = document.querySelector('#demo-goal');
 const viewer = document.querySelector('#demo-viewer');
 const frame = viewer.querySelector('iframe');
@@ -54,6 +55,7 @@ for (const link of messageLinks) {
   link.addEventListener('click', event => {
     if (consent.checked) return;
     event.preventDefault();
+    consent.setCustomValidity('Поставьте галочку согласия.');
     consent.reportValidity();
   });
 }
