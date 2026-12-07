@@ -33,6 +33,44 @@ function refreshMessage() {
 }
 goal.addEventListener('change', refreshMessage);
 
+const copyMessage = document.createElement('button');
+copyMessage.type = 'button';
+copyMessage.className = 'btn btn-ghost';
+copyMessage.textContent = 'Скопировать сообщение';
+const copyStatus = document.createElement('p');
+copyStatus.setAttribute('role', 'status');
+copyStatus.hidden = true;
+const manualCopy = document.createElement('textarea');
+manualCopy.setAttribute('aria-label', 'Текст сообщения для Telegram');
+manualCopy.readOnly = true;
+manualCopy.rows = 5;
+manualCopy.style.width = '100%';
+manualCopy.hidden = true;
+const contactActions = order.querySelector('[data-cta]');
+contactActions.append(copyMessage);
+contactActions.after(copyStatus, manualCopy);
+
+copyMessage.addEventListener('click', async () => {
+  if (!consent.checked) {
+    consent.setCustomValidity('Поставьте галочку согласия.');
+    consent.reportValidity();
+    return;
+  }
+  const draft = new URL(messageLinks[0].href).searchParams.get('text');
+  copyStatus.hidden = false;
+  try {
+    await navigator.clipboard.writeText(draft);
+    manualCopy.hidden = true;
+    copyStatus.textContent = 'Сообщение скопировано. Откройте Telegram и вставьте текст в чат.';
+  } catch {
+    manualCopy.value = draft;
+    manualCopy.hidden = false;
+    copyStatus.textContent = 'Скопируйте текст из поля и вставьте его в Telegram.';
+    manualCopy.focus();
+    manualCopy.select();
+  }
+});
+
 
 for (const card of cards) {
   const link = card.querySelector('.open');
