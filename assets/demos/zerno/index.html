@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex, nofollow"><meta http-equiv="Content-Security-Policy" content="form-action &apos;none&apos;">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зерно · кофейня в Самаре</title>
+<meta name="description" content="Кофейня в Самаре: свежая обжарка, завтраки и домашняя выпечка. Демо-сайт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235a3320'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/hero.webp" as="image" media="(min-width: 701px)">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root {
+    --deep: #3a2214; --accent: #5a3320; --accent-hover: #6e4129; --accent-ink: #ffffff; --accent-text: #fff0da;
+    --canvas: #895331; --ink: #fff8ef; --ink-soft: #ffecd9; --hair: rgb(255 236 217 / .28);
+    --hero-ink: #2b1a10; --bar-top-ink: #2b1a10; --bar-bg: var(--canvas); --bar-ink: var(--ink); --on-deep: #f6ece0; --on-deep-soft: rgb(246 236 224 / .82);
+    --gutter: clamp(1.25rem, 5vw, 4.5rem);
+    --display: "Wix Madefor Display", "Segoe UI", system-ui, sans-serif;
+    --text: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--canvas); }
+  body { margin: 0; font-family: var(--text); font-size: 1.0625rem; line-height: 1.65; color: var(--ink); background: var(--canvas); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; letter-spacing: -.01em; }
+  p { margin: 0; }
+  section[id] { scroll-margin-top: 4.5rem; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: .85em 1.6em; border-radius: 999px; font: 600 .95rem/1 var(--text); text-decoration: none; cursor: pointer; border: 1.5px solid transparent; white-space: nowrap;
+    background: var(--accent); color: var(--accent-ink); transition: background-color .25s, transform .25s, box-shadow .25s; }
+  .btn:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 8px 22px rgb(0 0 0 / .2); }
+  .btn--ghost { background: rgb(255 255 255 / .35); color: var(--hero-ink); border-color: #5a3320; }
+  .deep .btn:not(.btn--ghost):hover, .fin .btn:not(.btn--ghost):hover { filter: brightness(1.08); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem var(--gutter);
+    background: var(--bar-bg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--bar-ink); transition: background-color .3s, color .3s; }
+  .bar.is-top { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--bar-top-ink); }
+  .bar__mark { display: inline-flex; align-items: center; gap: .55rem; font: 700 1.1rem/1 var(--display); text-decoration: none; white-space: nowrap; }
+  .bar__mark i { width: .65rem; height: .65rem; border-radius: 50%; background: currentColor; }
+  .bar nav { display: flex; gap: clamp(1rem, 2.6vw, 2.4rem); }
+  .bar nav a { font-size: 1.05rem; text-decoration: none; padding: .3rem 0; border-bottom: 1.5px solid transparent; transition: border-color .2s; }
+  @media (min-width: 701px) {
+    .bar nav { margin-left: clamp(0px, calc(20vw - 140px), 10rem); margin-right: auto; }
+  }
+  .bar nav a:hover { border-bottom-color: currentColor; }
+  .bar__tel { font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+  .hero { position: relative; min-height: 100svh; overflow: hidden; color: var(--hero-ink); }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .hero__copy { position: absolute; z-index: 2; left: clamp(8rem, 17vw, 16rem); top: 50%; transform: translateY(-48%); width: min(28rem, 36vw); }
+  .label { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #e3b27d; margin-bottom: 1.1rem; }
+  .hero h1 { font-size: clamp(2rem, 1.1rem + 2.4vw, 3.2rem); line-height: 1.1; color: var(--hero-ink); }
+  .hero__sub { margin-top: 1.3rem; font-size: 1.05rem; line-height: 1.6; color: var(--hero-ink); opacity: .92; max-width: 25rem; }
+  .hero__cta { margin-top: 1.7rem; display: flex; gap: .7rem; flex-wrap: wrap; }
+
+  .hero .label { color: #2b1a10; font-weight: 700; }
+  .hero__sub { opacity: 1; font-weight: 500; }
+  .bar nav a { font-weight: 600; }
+  .sec { padding: clamp(5rem, 11vw, 9rem) var(--gutter); }
+  .wrap { max-width: 68rem; margin: 0 auto; }
+  .eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 1rem; display: block; }
+  .sec h2 { font-size: clamp(1.7rem, 1.1rem + 1.8vw, 2.5rem); line-height: 1.15; max-width: 22ch; }
+  .lead { margin-top: 1.25rem; max-width: 40rem; color: var(--ink-soft); }
+
+  .types { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2vw, 1.75rem); }
+  .type { padding-top: 1.25rem;  }
+  .type h3 { font-size: 1.15rem; margin-bottom: .5rem; }
+  .type p { font-size: .98rem; color: var(--ink-soft); line-height: 1.6; }
+  .type__n { display: block; font: 700 1.6rem/1 var(--display); color: var(--accent-text); margin-bottom: .9rem; }
+
+  .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.5rem, 1.2vw, 1rem); padding: 0 var(--gutter); max-width: 80rem; margin: 0 auto; }
+  .gal figure { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; }
+  .gal img { width: 100%; height: 100%; object-fit: cover; }
+  .band { margin: 0; height: clamp(14rem, 34vw, 26rem); overflow: hidden; }
+  .band img { width: 100%; height: 100%; object-fit: cover; }
+
+  .steps { margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2vw, 1.75rem); counter-reset: s; }
+  .steps li { counter-increment: s; padding-top: 1.1rem;  }
+  .steps li::before { content: "0" counter(s); display: block; font: 700 1.6rem/1 var(--display); color: var(--accent-text); margin-bottom: .9rem; }
+  .steps h3 { font-size: 1.1rem; margin-bottom: .45rem; }
+  .steps p { font-size: .98rem; color: var(--ink-soft); line-height: 1.6; }
+
+  .deep { background: var(--deep); color: var(--on-deep); }
+  .deep .eyebrow { color: #e3b27d; }
+  .deep h2 { color: #fff; }
+  .deep .lead { color: var(--on-deep-soft); }
+  .factors { margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(2rem, 6vw, 5rem); max-width: 52rem; }
+  .factors li { display: flex; justify-content: space-between; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid rgb(255 255 255 / .16); }
+  .factors b { font-weight: 500; color: #e3b27d; text-align: right; }
+  .price__note { margin-top: 1.75rem; font-size: .95rem; color: var(--on-deep-soft); max-width: 40rem; opacity: .85; }
+  .deep .btn { margin-top: 2.25rem; }
+
+  .faq { margin-top: clamp(2rem, 4vw, 3rem); max-width: 46rem; }
+  .faq details { border-bottom: 1px solid var(--hair); padding: 1.15rem 0; }
+  .faq summary { cursor: pointer; font: 600 1.08rem/1.4 var(--display); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--accent-text); font-size: 1.4rem; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq p { margin-top: .8rem; color: var(--ink-soft); }
+
+  .fin { background: #5a3320; color: var(--on-deep); text-align: center; }
+  .fin h2 { color: #fff; margin: 0 auto; max-width: 20ch; }
+  .fin .lead { color: var(--on-deep-soft); margin-left: auto; margin-right: auto; }
+  .fin__cta { margin-top: 2.25rem; display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+  .foot { margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.5rem;  font-size: .88rem; color: var(--on-deep-soft); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; text-align: left; }
+
+  .hero picture { position: absolute; inset: 0; }
+  .deep, .fin { background: transparent; color: var(--ink); }
+  .deep h2, .fin h2 { color: var(--ink); }
+  .deep .eyebrow, .factors b { color: var(--accent-text); }
+  .deep .lead, .fin .lead, .price__note, .foot { color: var(--ink-soft); }
+  .factors li, .faq details { border-color: var(--hair); }
+
+  .btn, .btn:hover, .deep .btn:not(.btn--ghost), .fin .btn:not(.btn--ghost) {
+    background: linear-gradient(110deg, #5a3320 25%, #885331 50%, #5a3320 75%) 100% 50% / 240% 100%;
+    color: #fff;
+    animation: button-shimmer 5s ease-in-out infinite;
+  }
+  .btn--ghost, .btn--ghost:hover, .fin .btn--ghost {
+    background: linear-gradient(110deg, #d6ad88 25%, #ffe6c8 50%, #d6ad88 75%) 100% 50% / 240% 100%;
+    color: var(--hero-ink);
+    border-color: var(--accent);
+  }
+  @keyframes button-shimmer {
+    0%, 15%, 100% { background-position: 100% 50%; }
+    65%, 80% { background-position: 0% 50%; }
+  }
+
+  @media (max-width: 900px) {
+    .types, .steps { grid-template-columns: repeat(2, 1fr); }
+    .factors { grid-template-columns: 1fr; }
+    .bar nav { gap: 1rem; }
+  }
+  @media (max-width: 700px) {
+    .bar { justify-content: center; }
+    .bar__tel, .bar__mark { display: none; }
+    .bar nav a { font-size: .88rem; }
+    .hero__copy { left: var(--gutter); right: var(--gutter); width: auto; top: 6.2rem; transform: none; }
+    .hero h1 { font-size: 1.7rem; }
+    .hero__sub { font-size: .98rem; margin-top: .8rem; max-width: 20rem; }
+    .hero__cta { margin-top: 1.2rem; }
+    .label { margin-bottom: .8rem; }
+    .types, .steps { grid-template-columns: 1fr; }
+    .gal { grid-template-columns: 1fr; }
+    .gal figure { aspect-ratio: 16 / 10; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .btn:hover, .deep .btn:not(.btn--ghost), .fin .btn:not(.btn--ghost) { animation: none; transition: none; } }
+</style>
+</head>
+<body>
+  <header class="bar is-top">
+    <a class="bar__mark" href="#top"><i aria-hidden="true"></i>Зерно</a>
+    <nav aria-label="Разделы">
+      <a href="#s1">Меню</a>
+      <a href="#s2">Как у нас</a>
+      <a href="#s3">Цены</a>
+      <a href="#s4">Вопросы</a>
+    </nav>
+    <a class="bar__tel" href="tel:+79000000000">+7 900 000-00-00</a>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-label="Кофейня в Самаре">
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/hero-m.webp">
+        <img src="assets/hero.webp" alt="Чашка кофе на деревянном столе в тёплом свете" width="2200" height="1238" fetchpriority="high">
+      </picture>
+      <div class="hero__copy">
+        <span class="label">Кофейня и обжарка</span>
+        <h1>Кофе и завтраки в Самаре</h1>
+        <p class="hero__sub">Свежая обжарка, домашняя выпечка и тёплое место на утро</p>
+        <div class="hero__cta">
+          <a class="btn" href="https://wa.me/79000000000" target="_blank" rel="noopener">Забронировать столик</a>
+          <a class="btn btn--ghost" href="tel:+79000000000">Позвонить</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="s1" aria-labelledby="h-s1">
+      <div class="wrap">
+        <span class="eyebrow">Меню</span>
+        <h2 id="h-s1">Что мы готовим каждый день</h2>
+        <p class="lead">Короткое меню без лишнего, чтобы всё было свежим.</p>
+        <div class="types">
+          <article class="type"><span class="type__n">01</span><h3>Кофе</h3><p>Эспрессо, капучино, фильтр и сезонные напитки.</p></article>
+          <article class="type"><span class="type__n">02</span><h3>Завтраки</h3><p>Яйца, каши, сырники. Подаём с утра и до обеда.</p></article>
+          <article class="type"><span class="type__n">03</span><h3>Выпечка</h3><p>Круассаны и пироги, которые делаем сами каждое утро.</p></article>
+          <article class="type"><span class="type__n">04</span><h3>Зёрна с собой</h3><p>Свежая обжарка, можно смолоть под ваш способ.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gal" aria-label="Атмосфера кофейни">
+      <figure><img src="assets/g1.webp" alt="Чашка кофе и кофемашина" loading="lazy"></figure>
+      <figure><img src="assets/g2.webp" alt="Уютный зал кофейни" loading="lazy"></figure>
+      <figure><img src="assets/g3.webp" alt="Завтрак у окна" loading="lazy"></figure>
+    </section>
+
+    <section class="sec" id="s2" aria-labelledby="h-s2">
+      <div class="wrap">
+        <span class="eyebrow">Как у нас</span>
+        <h2 id="h-s2">Просто и по-домашнему</h2>
+        <ol class="steps">
+          <li><h3>Приходите</h3><p>Можно без записи, а на выходные лучше забронировать столик.</p></li>
+          <li><h3>Выбираете</h3><p>Подскажем кофе под ваш вкус.</p></li>
+          <li><h3>Ждём</h3><p>Готовим на ваших глазах, это недолго.</p></li>
+          <li><h3>Наслаждаетесь</h3><p>Сидите сколько хочется или берёте с собой.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <figure class="band"><img src="assets/band2.webp" alt="Тёплый зал кофейни" loading="lazy"></figure>
+
+    <section class="sec deep" id="s3" aria-labelledby="h-s3">
+      <div class="wrap">
+        <span class="eyebrow">Цены</span>
+        <h2 id="h-s3">Честные цены, без наценок</h2>
+        <p class="lead">Вот что у нас в меню.</p>
+        <ul class="factors">
+          <li>Эспрессо и американо <b>по меню</b></li>
+          <li>Капучино и латте <b>по меню</b></li>
+          <li>Завтрак <b>по меню</b></li>
+          <li>Выпечка <b>по меню</b></li>
+        </ul>
+        <p class="price__note">Точные цифры появятся здесь, когда клиент пришлёт свой прайс.</p>
+        <a class="btn" href="https://wa.me/79000000000" target="_blank" rel="noopener">Узнать цены</a>
+      </div>
+    </section>
+
+    <section class="sec" id="s4" aria-labelledby="h-s4">
+      <div class="wrap">
+        <span class="eyebrow">Вопросы</span>
+        <h2 id="h-s4">Что обычно спрашивают</h2>
+        <div class="faq">
+          <details><summary>Нужно ли бронировать столик?</summary><p>В будни можно просто прийти. На выходные лучше забронировать заранее.</p></details>
+          <details><summary>Есть ли кофе с собой?</summary><p>Да, готовим навынос и продаём зёрна.</p></details>
+          <details><summary>Можно ли с детьми?</summary><p>Да, у нас спокойное место для всей семьи.</p></details>
+          <details><summary>Есть ли Wi-Fi?</summary><p>Да, бесплатный.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec fin" id="zapis" aria-labelledby="h-fin">
+      <div class="wrap">
+        <h2 id="h-fin">Приходите за кофе или забронируйте столик</h2>
+        <p class="lead">Ответим быстро и подскажем, что выбрать.</p>
+        <div class="fin__cta">
+          <a class="btn" href="https://wa.me/79000000000" target="_blank" rel="noopener">Забронировать столик</a>
+          <a class="btn btn--ghost" href="tel:+79000000000">Позвонить</a>
+        </div>
+        <footer class="foot"><span>Зерно · XXXXXXXX</span><span>Демо-сайт</span></footer>
+      </div>
+    </section>
+  </main>
+
+<script>
+(function(){var b=document.querySelector('.bar');function f(){b.classList.toggle('is-top',window.scrollY<40)}f();window.addEventListener('scroll',f,{passive:true});})();
+</script>
+</body>
+</html>

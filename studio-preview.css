@@ -1,0 +1,60 @@
+:root:is([data-palette-preview="studio"], :root:not([data-palette-preview]))[data-showcase-theme="day"] {
+  --paper: #e7e8d9;
+  --day-light: #f6f5eb;
+  --day-shade: #d3d8c3;
+  --soft: #edeee3;
+  --ink: #192d22;
+  --line: #9da58f;
+}
+
+:is([data-palette-preview="studio"], :root:not([data-palette-preview]))[data-showcase-theme="day"] body {
+  background: linear-gradient(to bottom right, var(--day-light), var(--paper) 42%, #c0c9ad) fixed;
+}
+
+@media (width > 760px) {
+  :is([data-palette-preview="studio"], :root:not([data-palette-preview])) .hero h1 {
+    font-weight: 500;
+    line-height: 1.09;
+  }
+
+  :is([data-palette-preview="studio"], :root:not([data-palette-preview])) .hero h1 + .lead { margin-top: 28px; }
+
+  :is([data-palette-preview="studio"], :root:not([data-palette-preview])) :is(.block-head, .final) h2 {
+    font-weight: 500;
+    line-height: 1.12;
+  }
+
+  :is([data-palette-preview="studio"], :root:not([data-palette-preview])) .steps h3 { line-height: 1.3; }
+
+  :is([data-palette-preview="studio"], :root:not([data-palette-preview])) .case .browser {
+    box-shadow: 0 20px 36px -27px rgb(20 21 26 / 30%), 0 0 0 1px var(--line);
+  }
+
+  :is([data-palette-preview="studio"], :root:not([data-palette-preview])):not([data-showcase-theme="day"]) .final-preview > .chat {
+    box-shadow: 0 22px 45px -28px rgb(0 0 0 / 45%);
+  }
+
+  :is([data-palette-preview="studio"], :root:not([data-palette-preview])) :is(.hero a.btn[href="#works"], .tariff-demo),
+  :is([data-palette-preview="studio"], :root:not([data-palette-preview])) :is(.hero a.btn[href="#works"], .tariff-demo):hover,
+  :is([data-palette-preview="studio"], :root:not([data-palette-preview])) .tariff summary .sum {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (width > 760px) and (prefers-reduced-motion: no-preference) {
+  :is([data-palette-preview="studio"], :root:not([data-palette-preview])) .top-actions a[href="#write"] { --order-glint: #c6974c2b; }
+
+  :is([data-palette-preview="studio"], :root:not([data-palette-preview])) a.btn[href="#write"],
+  :is([data-palette-preview="studio"], :root:not([data-palette-preview])) a.btn[href="#write"]:hover {
+    background-image: linear-gradient(112deg, transparent 38%, var(--order-glint, #c6974c45) 50%, transparent 62%);
+    animation: showcase-gold-pass 7s ease-in-out infinite;
+  }
+}
+
+@media (width > 760px) and (hover: hover) {
+  :is([data-palette-preview="studio"], :root:not([data-palette-preview])) :is(.btn, .theme-toggle):hover {
+    filter: brightness(1.09);
+  }
+}

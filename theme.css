@@ -1,0 +1,31 @@
+:root {
+  color-scheme: dark;
+  --paper: #170c01;
+  --ink: #fff3e6;
+  --ink-2: #e6cdbc;
+  --ink-3: #ceae99;
+  --line: #694637;
+  --soft: #36211a;
+  --accent: #efcb83;
+}
+.top { background: var(--paper); }
+.top .hello { color: var(--ink); text-decoration: none; background: transparent; padding: 0; gap: 8px; line-height: 1.15; }
+.top .hello img { width: 36px; height: 36px; }
+.hero h1 { font-size: clamp(32px, 5.1vw, 61px); }
+.phone .screen img:not(.can-scroll) { height: 100%; object-fit: cover; object-position: top; animation: none; }
+.case:nth-child(n) { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.case:nth-child(n) .devices { order: 2; justify-content: flex-start; }
+.case:not(.with-preview) .devices { display: none; }
+.case-text { min-width: 0; }
+.final { background: var(--soft); }
+.btn-main, .btn-ghost, .final .btn-ghost, .case-text .open {
+  background: linear-gradient(112deg, #96551f, #bc7834, #d5a35b, #f3d9a6, #d6a057, #a96127);
+  background-size: 240% 100%;
+  color: #170c01;
+  animation: pearl-gold 5s ease-in-out infinite alternate;
+}
+.case-text .open { padding: .65rem 1rem; border-radius: 999px; }
+@keyframes pearl-gold { to { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: reduce) {
+  .btn-main, .btn-ghost, .final .btn-ghost, .case-text .open { animation: none; }
+}
