@@ -182,12 +182,12 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 <link rel="stylesheet" href="showcase-theme.css">
 <link rel="stylesheet" href="studio-preview.css">
 <style>html{scrollbar-width:none}html::-webkit-scrollbar{display:none}</style>
-<style>.hello .study-avatar{object-fit:cover;object-position:center 36%}</style>
+<style>.hello .study-avatar,.chat .who .study-avatar{object-fit:cover;object-position:center;image-rendering:auto;flex:none}.hello .study-avatar{width:48px;height:48px}.chat .who .study-avatar{width:40px;height:40px}</style>
 </head>
 <body id="page-top">
 <header class="top"><div class="wrap">
   <div class="hello">
-    <img class="study-avatar" src="assets/study-avatar.png" alt="" width="44" height="44">
+    <img class="study-avatar" src="assets/study-portrait-necklace.png" alt="" width="48" height="48">
     <div class="hello-details">
       <a class="hello-name" href="#"><span>Привет, я Кристина Ульрих</span></a>
     </div>
@@ -290,7 +290,7 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
     <div class="final-preview" aria-hidden="true">
       <img class="final-monogram" src="assets/kristina-monogram-ku.png" alt="" width="1254" height="1254" loading="lazy" decoding="async">
       <div class="chat">
-      <div class="who"><div><span id="chatName"></span><small>На связи</small></div></div>
+      <div class="who"><img class="study-avatar" src="assets/study-portrait-necklace.png" alt="" width="40" height="40"><div><span id="chatName"></span><small>На связи</small></div></div>
       <div class="bubble" id="bubble"></div>
       <div class="bubble-time">сейчас</div>
       <div class="typing"><i></i><i></i><i></i></div>
