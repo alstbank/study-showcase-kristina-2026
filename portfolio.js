@@ -11,8 +11,6 @@ const cards = [...document.querySelectorAll('#cases .case')];
 const demoLinks = new Map();
 const order = document.querySelector('#write');
 const messageLinks = [...order.querySelectorAll('[data-cta] a:not([href^="tel:"])')];
-const consent = document.querySelector('#order-consent');
-consent.addEventListener('change', () => consent.setCustomValidity(''));
 const goal = document.querySelector('#demo-goal');
 const viewer = document.querySelector('#demo-viewer');
 const frame = viewer.querySelector('iframe');
@@ -51,11 +49,6 @@ contactActions.append(copyMessage);
 contactActions.after(copyStatus, manualCopy);
 
 copyMessage.addEventListener('click', async () => {
-  if (!consent.checked) {
-    consent.setCustomValidity('Поставьте галочку согласия.');
-    consent.reportValidity();
-    return;
-  }
   const draft = new URL(messageLinks[0].href).searchParams.get('text');
   copyStatus.hidden = false;
   try {
@@ -88,14 +81,6 @@ for (const card of cards) {
   card.append(actions);
   actions.append(link);
   card.querySelector('.browser .bar span').textContent = '';
-}
-for (const link of messageLinks) {
-  link.addEventListener('click', event => {
-    if (consent.checked) return;
-    event.preventDefault();
-    consent.setCustomValidity('Поставьте галочку согласия.');
-    consent.reportValidity();
-  });
 }
 
 function showDemo() {
