@@ -10,7 +10,6 @@ const data = JSON.parse(document.getElementById('data').textContent);
 const cards = [...document.querySelectorAll('#cases .case')];
 const demoLinks = new Map();
 const order = document.querySelector('#write');
-const messageLinks = [...order.querySelectorAll('[data-cta] a:not([href^="tel:"])')];
 const goal = document.querySelector('#demo-goal');
 const viewer = document.querySelector('#demo-viewer');
 const frame = viewer.querySelector('iframe');
@@ -23,11 +22,6 @@ function refreshMessage() {
     goal.value ? 'Задача сайта: ' + goal.selectedOptions[0].textContent + '.' : '',
   ].filter(Boolean).join('\n\n');
   document.querySelector('#bubble').textContent = draft;
-  for (const link of messageLinks) {
-    const url = new URL(link.href);
-    url.searchParams.set('text', draft + '\n\nДаю согласие на обработку персональных данных для ответа на заявку.');
-    link.href = url.href;
-  }
 }
 goal.addEventListener('change', refreshMessage);
 
@@ -49,7 +43,7 @@ contactActions.append(copyMessage);
 contactActions.after(copyStatus, manualCopy);
 
 copyMessage.addEventListener('click', async () => {
-  const draft = new URL(messageLinks[0].href).searchParams.get('text');
+  const draft = document.querySelector('#bubble').textContent;
   copyStatus.hidden = false;
   try {
     await navigator.clipboard.writeText(draft);
