@@ -1,0 +1,149 @@
+:root[data-showcase-theme="day"] {
+  --ink: #242b1c;
+  --ink-2: #3e4432;
+  --ink-3: #505540;
+  --line: #99764361;
+  --soft: #fff8ea;
+  --cream-panel: rgb(255 249 237 / 89%);
+}
+
+html[data-showcase-theme="day"] body#page-top {
+  isolation: isolate;
+  background: #f4e4ce;
+}
+
+body#page-top::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("assets/colonnade.webp") center / cover no-repeat;
+  pointer-events: none;
+}
+
+#page-top .top {
+  background: rgb(255 249 237 / 88%);
+  border-bottom: 1px solid var(--line);
+}
+
+#page-top .top .wrap {
+  min-height: 72px;
+  height: auto;
+  padding-block: 4px;
+  padding-inline: 16px;
+}
+
+#page-top .top-actions { position: static; }
+
+.hero > :first-child {
+  padding: clamp(18px, 3vw, 42px);
+  border-radius: 24px;
+  background: linear-gradient(110deg, var(--cream-panel), rgb(255 249 237 / 76%));
+}
+
+#page-top section.block, #page-top .final {
+  margin-block: 24px;
+  padding: clamp(18px, 4vw, 52px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--cream-panel);
+}
+
+#page-top footer.wrap span {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--cream-panel);
+}
+
+#page-top :is(.btn, .case-text .open) {
+  color: #3d311d;
+  border: 1px solid #ad8952;
+  background: linear-gradient(155deg, #fff8ea, #efddbe 75%, #f7e9d5);
+  box-shadow: 0 4px 10px rgb(88 56 25 / 13%);
+  animation: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+#page-top :is(.btn, .case-text .open):focus-visible {
+  outline: 2px solid #3d311d;
+  outline-offset: 3px;
+}
+
+#page-top a.btn[href="#write"]:is(:link, :visited, :hover) {
+  box-sizing: border-box;
+  width: clamp(132px, 16vw, 212px);
+  min-height: 46px;
+  aspect-ratio: 3;
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: url("assets/olive-plaque.webp") center / 100% 100% no-repeat;
+  box-shadow: none;
+  animation: none;
+  font-size: clamp(13px, 1.2vw, 17px);
+}
+
+#page-top a.btn[href="#write"] > span {
+  position: absolute;
+  inset: 3px 9% 0 34%;
+  display: grid;
+  place-items: center;
+}
+
+#page-top .hero a.btn[href="#works"] {
+  box-sizing: border-box;
+  justify-content: center;
+  width: clamp(158px, 16vw, 212px);
+  min-height: 52px;
+  aspect-ratio: 3;
+  padding: 0 12px;
+  border: 0;
+  background: url("assets/marble-outline.webp") center / 100% 100% no-repeat;
+  box-shadow: none;
+}
+
+#page-top .top a.btn[href="#write"] { width: clamp(124px, 13vw, 166px); }
+#page-top .viewer-bar a.btn[href="#write"] { width: 124px; }
+
+#page-top #write .cta a[href^="https://t.me/"] {
+  box-sizing: border-box;
+  justify-content: center;
+  min-width: 174px;
+  min-height: 56px;
+  border: 0;
+  background: url("assets/marble-telegram.webp") center / 113% 163% no-repeat;
+}
+
+#write :is(#demo-goal, #bubble) {
+  background-color: #46552F;
+  color: #FFF8ED;
+}
+
+#write #demo-goal::picker(select) {
+  background-color: #46552F;
+  color: #FFF8ED;
+}
+
+#page-top #back-to-top {
+  width: 54px;
+  height: 50px;
+  border: 0;
+  border-radius: 14px;
+  background: url("assets/marble-up.webp") center / 118% no-repeat;
+}
+
+#page-top .cta { align-items: center; }
+
+@media (max-width: 760px) {
+  body#page-top::before { background-position: 56% center; }
+  #page-top .top .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  #page-top .top-actions { grid-column: 2; grid-row: 1; }
+  #page-top .portfolio-nav { grid-column: 1 / -1; }
+  #page-top .portfolio-nav a[href="#works"] { display: inline-flex; }
+}
